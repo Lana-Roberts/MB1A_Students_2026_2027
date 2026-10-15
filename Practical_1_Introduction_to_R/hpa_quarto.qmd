@@ -1,0 +1,22 @@
+---
+title: "Human Protein Atlas Counting"
+author: "Lana Roberts"
+---
+
+Hello, in this Quarto document I am going to be summing up the number of genes that have regionally elevated expression in the forebrain, which includes the cerebral cortex, basal ganglia, thalamus and hypothalamus, of humans, pigs and mice.
+
+```{r}
+human_number <- sum(180,83,57,110)
+print(human_number)
+#Here is a note to say that this piece of code is adding together the different parts of the forebrain for the human.
+```
+```{r}
+pig_number <- sum(109,157,31,45)
+print(pig_number)
+```
+```{r}
+mouse_number <- sum(55,185,60,98)
+print(mouse_number)
+```
+Therefore the humans had the highest number of genes with regionally elevated expression in the forebrain, with 430.
+
