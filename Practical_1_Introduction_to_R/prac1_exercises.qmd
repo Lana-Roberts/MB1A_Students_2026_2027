@@ -1,0 +1,39 @@
+---
+title: "Practical 1 Part 3"
+author: "Lana Roberts"
+---
+
+```{r}
+#This piece of code will round the input number to the nearest integer.
+round(3.14159)
+```
+```{r}
+#This piece of code will round the input number two two decimal places.
+round(3.14159,digits=2)
+```
+```{r}
+#This piece of code will output a sequence of numbers between two specified values, with specified increments in between, with the argument order (from,to,by).
+seq(4,10,2)
+```
+```{r}
+#This piece of code will output a specific value a specified number of times, with the argument order (number to repeat, number of times to repeat)
+rep(2,4)
+```
+```{r}
+#This piece of code will repeat the number 5, 7 times.
+rep(5,7)
+```
+```{r}
+#This piece of code will define and then classify some variables
+variable1 <- 1
+print(paste("my first variable is", variable1))
+print(paste("its class is", class(variable1)))
+
+variable2 <- "hello"
+print(paste("my second variable is", variable2))
+print(paste("its class is", class(variable2)))
+
+variable3 <- TRUE
+print(paste("my third variable is", variable3))
+print(paste("its class is", class(variable3)))
+```
