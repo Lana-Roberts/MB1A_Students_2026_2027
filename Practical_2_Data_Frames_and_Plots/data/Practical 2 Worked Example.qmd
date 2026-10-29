@@ -1,0 +1,149 @@
+```{r}
+library(gt)
+library(tidyverse)
+library(maps)
+```
+
+
+---
+title: "Practical 2 - Practice exercises"
+---
+```{r}
+setwd("~/MB1A_Students_2026_2027/Practical_2_Data_Frames_and_Plots/data")
+breeding_site_locations <- read_csv("breeding_site_locations.csv") 
+```
+```{r}
+colnames(bird_breeding_sites)
+```
+
+```{r}
+colnames("bird_breeding_sites")
+```
+```{r}
+colnames(breeding_site_locations)
+```
+```{r}
+glimpse(breeding_site_locations)
+```
+```{r}
+nrow(breeding_site_locations)
+ncol(breeding_site_locations)
+dim(breeding_site_locations)
+```
+```{r}
+migratory_connectivity_dataset <- read.csv("migratory_connectivity_dataset.csv")
+```
+
+```{r}
+gt(migratory_connectivity_dataset)
+```
+```{r}
+head(migratory_connectivity_dataset)
+```
+
+```{r}
+gt(head(migratory_connectivity_dataset))
+```
+```{r}
+glimpse(migratory_connectivity_dataset)
+```
+```{r}
+colnames("migratory_connectivity_dataset")
+```
+```{r}
+colnames(migratory_connectivity_dataset)
+```
+```{r}
+my_numbers <- c(2, 4, 6, 8)
+sum(my_numbers)
+```
+```{r}
+my_numbers <- c(2, 4, 6, 8)
+my_numbers |> sum()
+```
+```{r}
+my_numbers <- c(2, 4, 6, 8)
+
+print(my_numbers |> sum() |> sqrt() |> round())
+#This piece of code will take my numbers, sum them, square root this and then round it even though you only had to type my_numbers in once.
+```
+```{r}
+my_numbers <- c(2, 4, 6, 8)
+
+my_result <- my_numbers |>
+  sum() |>
+  sqrt() |>
+  round()
+
+print(my_result)
+```
+```{r}
+input_vec <- c(5, -10, 4, -3)
+result <- input_vec |> mean() |> abs() |> round()
+print(result)
+```
+```{r}
+#This is how you select a particular column from a table, 1: you make a new variable (bird_breeding_selected) which you define as the selected columns you want
+bird_breeding_selected <- breeding_site_locations |> select(Site, Longitude, Latitude)
+#Now this will reveal the columns you want
+gt(bird_breeding_selected)
+```
+```{r}
+bird_breeding_selected <- breeding_site_locations |> select(Site, Longitude, Latitude) |> distinct() |> rename(Breeding_Longitude = Longitude, Breeding_Latitude = Latitude)
+
+gt(bird_breeding_selected)
+
+#select(list the columns you want) lets you pick certain columns to show
+#distinct() lets you remove duplicate rows
+#rename(what you want to call it = what it is called already) lets you rename a column
+```
+
+```{r}
+bird_migration_selected <- migratory_connectivity_dataset |> select(Site, winterLongitude, winterLatitude, pslon, pslat, iblon, iblat, awestlon, awestlat) |> distinct() |> rename(Winter_Longitude = winterLongitude, Winter_Latitude = winterLatitude, Stopover_Longitude = pslon, Stopover_Latitude = pslat, Iberian_Latitude = iblat, Iberian_Longitude = iblon, Westmost_Latitude = awestlat, Westmost_Longitude = awestlon)
+
+gt(bird_migration_selected)
+```
+```{r}
+y <- 12
+print (y == 7)
+print (y < 15)
+print (y > 20)
+print (y <= 12)
+```
+```{r}
+#This makes a new variable (bird_breeding_dartmoor) which consists of just the rows which have the Site name Dartmoor.
+bird_breeding_dartmoor <- bird_breeding_selected |> filter(Site == "Dartmoor")
+
+#The gt() shows you the table of the data
+gt(bird_breeding_dartmoor)
+```
+
+```{r}
+#These are the conditions you can use: == (is equal to) > (is greater that) < (is less than) >= (is greater than or equal to) <= (is less than or equal to) != (is not equal to)
+
+#Therefore this piece of code takes all the columns which didn't have the site Dartmoor:
+
+bird_breeding_not_dartmoor <- bird_breeding_selected |> filter(Site != "Dartmoor")
+
+gt(bird_breeding_not_dartmoor)
+```
+```{r}
+#You can also do quantitative selection for example to select the rows where the longitude is greater than 10:
+bird_breeding_longitude_over_10 <- bird_breeding_selected |> filter(Breeding_Longitude > 10)
+
+gt(bird_breeding_longitude_over_10)
+```
+```{r}
+#Here is an example of removing data from the site Spain from both the datasets:
+
+bird_breeding_exc <- bird_breeding_selected |> filter(Site != "Spain")
+
+bird_migration_exc <- bird_migration_selected |> filter(Site != "Spain")
+
+gt(head(bird_breeding_exc))
+
+gt(head(bird_migration_exc))
+
+#what does the head function do?
+```
+
