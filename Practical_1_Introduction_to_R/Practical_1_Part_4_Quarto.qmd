@@ -1,0 +1,172 @@
+---
+title: "Practical 1 Part 4 Quarto"
+editor: visual
+---
+
+```{r}
+#This code should be included at the start so that we can use the packages
+library(tidyverse)
+library(gt)
+```
+
+Hello and welcome to my Quarto document.
+
+Vectors can store multiple values at once. To assign value to a vector, name the vector, use the \<- arrow, and then use the c() function (with the values you want to assign to the vector inside the brackets).
+
+```{r}
+my_first_vector <- c(1, 5, 9)
+print(my_first_vector)
+```
+Vectors can include a mixture of data types, for example numbers, text or logical values
+
+```{r}
+mixed_vector <- c(1, 2, 3, "A", "B", "C")
+print(mixed_vector)
+```
+Variables can be input into a vector using the name of the variable, and the vector can give back their values
+
+```{r}
+a <- 1
+b <- 2
+c <- 3
+abc_vector <- c(a, b, c)
+print(abc_vector)
+```
+Values in a vector can be accessed individually using an index, where the first value is 1, the second is 2, and so on. You identify a particular value by giving the name of the vector and then the index number in square brackets.
+
+```{r}
+nice_fruit <- c("apple", "banana", "grapes")
+print(nice_fruit[1])
+print(nice_fruit[2])
+print(nice_fruit[3])
+```
+You can use this to individually manipulate the values in a vector, or assign them to their own variable.
+
+```{r}
+nice_food <- c("egg", "jam", "cheese")
+
+print(nice_food)
+
+nice_food[2] <- "toast"
+
+print(nice_food)
+
+my_favourite_food <- nice_food[3]
+
+print(my_favourite_food)
+```
+A data frame is a table of data, with rows and columns. To input a data frame into R, you can use the function tibble( ) but you might also see data.frame( ) used.
+
+Inside the tibble( ) function, you make a vector for each column, with each value in the column listed inside the vector.
+
+For example data on fruit dimensions:
+
+fruit length weight
+apple   22    150
+pear    30    165
+banana  55    170
+
+```{r}
+my_data_frame <- tibble(
+  fruit = c("apple", "pear", "banana"),
+  length = c(22, 30, 55),
+  weight = c(150, 165, 170)
+)
+
+print(my_data_frame)
+```
+You can put existing vectors into the data frame columns instead
+
+```{r}
+table_of_foods <- tibble(
+  fruits = nice_fruit,
+  foods = nice_food
+)
+
+print(table_of_foods)
+```
+The function print( ) prints the table as text, but the function gt( ) prints it actually as a table which looks nicer. Make sure the gt package is loaded at the start.
+
+```{r}
+gt(table_of_foods)
+```
+```{r}
+gt(my_data_frame)
+```
+Data like this can be stored in a CSV (comma separated values) format: each new line represents a new row, and each comma means a new column in that row.
+
+The CSV for the above table would be:
+
+fruit,length,weight
+apple,22,150
+pear,30,165
+banana,55,170
+
+To get a CSV into R, you should yes the function read_csv( ). You would assign it to a variable, like this:
+
+```{r}
+weather <- read_csv("data/weather_data.csv")
+#weather is the name we are assigning to the data, and the name in the brackets is the name of the csv file we are opening.
+```
+Once you have read the CSV, you can display the table using the gt( ) function.
+
+```{r}
+gt(weather)
+```
+
+You can download a CSV (for example from an online website) and open it in R.
+
+The "working directory" is the file R looks in for it. Save it in there, or if it's in a folder in the working directory, make sure you list the folders you need to open to get there, separated by forward slashes.
+
+Makes sure to put the whole path to the file and file name (including a .csv at the end) in inverted commas.
+
+```{r}
+government_measles_data <- read_csv("data/government_data_downloaded.csv")
+```
+```{r}
+gt(government_measles_data)
+```
+
+The head( ) function just shows the first 10 lines of the data. Here this is demonstrated by some imported data about the rhinovirus.
+
+```{r}
+rhinovirus_data <- read.csv("data/ukhsa-chart-download-rhinovirus.csv")
+
+gt(head(rhinovirus_data))
+```
+
+Now it is time to draw some graphs.
+
+Make sure you import the desired data before you start, assigning the data table to a variable using read_csv( )
+
+```{r}
+weather <- read_csv("data/weather_data.csv")
+```
+
+
+Start a new plot with the function ggplot( )
+
+```{r}
+ggplot(weather)
+```
+
+To add axes, to the plot, after specifying the data used in the plot, and a comma, use the function aes( ) (determines the aesthetics of the plot). Inside the aes( ) bracket you can specify what goes on the axes with x = and y =. Don't forget commas between.
+
+```{r}
+ggplot(weather, aes(
+  x = observation_time,
+  y = temperature_c
+))
+
+#This will plot data from the "weather" table, and it will put the values of "observation_time" on the x-axis and "temperature_c" on the y axis.
+```
+
+To add data to the plot, put a + symbol after everything you just wrote, and then type in geom_line() to put the line on.
+
+```{r}
+ggplot(weather, aes(
+  x = observation_time,
+  y = temperature_c
+)) + geom_line()
+```
+
