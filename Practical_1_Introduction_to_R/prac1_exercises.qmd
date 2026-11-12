@@ -37,3 +37,34 @@ variable3 <- TRUE
 print(paste("my third variable is", variable3))
 print(paste("its class is", class(variable3)))
 ```
+```{r}
+#This piece of code will test some R behaviours.
+print (TRUE + TRUE)
+print (TRUE + FALSE)
+print (5 + TRUE)
+#These results show that true is treated as having a value of 1 and false is treated as having a value of 0.
+```
+```{r}
+x <- NA
+print(x == NA)
+print(is.na(x))
+#NA represents a missing or unknown value.
+```
+```{r}
+#is.na shows if it is unknown, is.nan shows if it is not a number (a subcategory of na)
+x <- 0/0
+print(x)
+print(is.na(x))
+print(is.nan(x))
+```
+```{r}
+#This shows that R rounds to an even number, so sometimes up and sometimes down when the value is exactly halfway between rounding steps
+print(round(2.5))
+print(round(3.5))
+```
+```{r}
+#Inf and -Inf represent positive and negative infinity
+print(1/0)
+print(-1/0)
+```
+
