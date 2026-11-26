@@ -1,0 +1,138 @@
+---
+title: "Practical_2_Data_Frames_and_Plots/worked_example.qmd"
+editor: visual
+---
+
+First, here is the code you need to run at the start to get the packages.
+
+```{r}
+library(gt)
+library(tidyverse)
+library(maps)
+```
+
+Now we are going to assign the csv we want to use to a variable using [ read_csv("_") ] and then view it using [ gt(_) ]
+
+```{r}
+bird_breeding_sites <- read_csv("data/breeding_site_locations.csv")
+gt(bird_breeding_sites)
+```
+View the names of the columns of the data using [ colnames(_) ]
+
+```{r}
+colnames(bird_breeding_sites)
+```
+Get a summary of the data frame using [ glimpse(_) ]
+
+Where it says <chr> it means that the column has character data
+
+Where it says <dbl> it means that column has numeric data
+
+```{r}
+glimpse(bird_breeding_sites)
+```
+
+See how many rows: [ nrow(_) ]
+
+See how many columns: [ ncol(_) ]
+
+See how many rows and how many columns: [ dim(_) ]
+
+```{r}
+nrow(bird_breeding_sites)
+ncol(bird_breeding_sites)
+dim(bird_breeding_sites)
+```
+I'm just going to insert another csv file in the same way (assigning it to a new variable with a different name), as above:
+
+```{r}
+bird_migration_sites <- read_csv("data/migratory_connectivity_dataset.csv")
+gt(bird_migration_sites)
+```
+You can display the top 10 rows of data using [ gt(head(_)) ]
+
+```{r}
+gt(head(bird_migration_sites))
+```
+Let's find some other information about this data frame with the glimpse function
+
+```{r}
+glimpse(bird_migration_sites)
+```
+This shows that there are 100 rows and 34 columns, the column tag for example has character data (chr), the column for birth has numeric data (dbl)
+
+Let's also see the names of all the columns:
+
+```{r}
+colnames(bird_migration_sites)
+```
+Now we will use pipe operators to filter the data to just the parts we want
+
+You can assign the filtered data to a new variable
+
+In a pipe operator from it, use [ select(_) ] to list the columns you want to have in your refined data frame
+
+In a pipe operator from that, use [ distinct() ] to remove duplicate rows
+
+In a pipe operator from that, use [ rename(new name = old name) ] to rename columns
+
+```{r}
+bird_breeding_selected <- bird_breeding_sites |> select(Site, Longitude, Latitude) |> distinct() |> rename(Breeding_Longitude = Longitude, Breeding_Latitude = Latitude)
+
+gt(bird_breeding_selected)
+```
+
+More filtering on the migration sites data frame
+
+```{r}
+bird_migration_selected <- bird_migration_sites |> select(Site, winterLongitude, winterLatitude, pslon, pslat, iblon, iblat, awestlon, awestlat) |> distinct() |> rename(Winter_Longitude = winterLongitude, Winter_Latitude = winterLatitude, Stopover_Longitude = pslon, Stopover_Latitude = pslat, Iberian_Longitude = iblon, Iberian_Latitude = iblat, Westmost_Longitude = awestlon, Westmost_Latitude = awestlat)
+
+gt(bird_migration_selected)
+```
+
+== is equal to
+!= is not equal to
+> is greater than
+>= is greater than or equal to
+< is less than
+>= is less than or equal to
+
+This is TRUE or FALSE.
+
+You can use this to filter data frames.
+
+You can use the function [ filter() ] in a pipe operator and then use the symbols above to specify a condition. For example Site == "Dartmoor" to only get data with the site Dartmoor, or Site != "Dartmoor" to only get data for stes that are not Dartmoor
+
+```{r}
+bird_breeding_dartmoor <- bird_breeding_selected |> filter(Site == "Dartmoor")
+
+gt(bird_breeding_dartmoor)
+
+bird_breeding_not_dartmoor <- bird_breeding_selected |> filter(Site != "Dartmoor")
+
+gt(bird_breeding_not_dartmoor)
+```
+You can also filter the data by numerical value
+
+For example this will filter the data to only include data with the Breeding_Longitude value greater than 10:
+
+```{r}
+bird_breeding_longitude_over10 <- bird_breeding_selected |> filter(Breeding_Longitude > 10)
+
+gt(bird_breeding_longitude_over10)
+```
+Here we will exclude Spain from the breeding and the migration data frames.
+```{r}
+gt(bird_migration_selected)
+```
+
+```{r}
+bird_breeding_exc <- bird_breeding_selected |> filter(Site != "Spain")
+
+gt(bird_breeding_exc)
+
+bird_migration_exc <- bird_migration_selected |> filter(Site != "Spain")
+
+gt(bird_migration_exc)
+```
+

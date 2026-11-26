@@ -1,0 +1,45 @@
+---
+title: "Practical_2_Data_Frames_and_Plots/prac2_exercises.qmd"
+editor: visual
+---
+
+Hello, I am going to be using a pipe operator, which lets you do a series of steps on the same variable more easily. The pipe symbol looks like this
+
+|>
+
+And you put the thing you're putting in on the left hand side (which could be another function) and the next function you want to do to that answer on the right hand side, with empty brackets.
+
+Remember that [ c(_) ] is used to make a vector, where you list all the values inside
+
+```{r}
+numbers <- c(1, 2, 3, 4)
+#makes a vector called "numbers" which contains the numbers 1, 2, 3 and 4
+
+print(numbers)
+```
+```{r}
+sum(numbers)
+#just sums the numbers
+
+numbers |> sum()
+#also just sums the numbers
+```
+The pipe function lets you do multiple things in a row on the data. So here this takes the numbers and adds them all together, and takes the result of that and square roots that.
+
+```{r}
+numbers |> sum() |> sqrt()
+```
+You can also assign the whole result to a new variable
+
+```{r}
+the_answer = numbers |> sum() |> sqrt()
+print(the_answer)
+```
+This pipe operator will calculate the mean, find the ansolute value, and round to the nearest whole number, for these values: 5, -10, 4, -3
+
+```{r}
+input_vec <- c(5, -10, 4, -3)
+output_vec <- input_vec |> mean() |> abs() |> round()
+print(output_vec)
+```
+
